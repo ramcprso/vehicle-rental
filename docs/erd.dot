@@ -1,0 +1,20 @@
+digraph erd {
+  rankdir=LR; nodesep=0.5; ranksep=1.2;
+  node [shape=plain, fontname="Helvetica"];
+  edge [fontname="Helvetica", fontsize=11, dir=none];
+  User [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+    <tr><td bgcolor="#dbe7f5"><b>User (built into Django)</b></td></tr>
+    <tr><td align="left">PK id<br align="left"/>username<br align="left"/>password (hashed)<br align="left"/>first_name, last_name<br align="left"/>is_staff<br align="left"/></td></tr></table>>];
+  Profile [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+    <tr><td bgcolor="#dbe7f5"><b>CustomerProfile</b></td></tr>
+    <tr><td align="left">PK id<br align="left"/>FK user_id (unique)<br align="left"/>phone<br align="left"/>license_number (unique)<br align="left"/>address<br align="left"/></td></tr></table>>];
+  Reservation [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+    <tr><td bgcolor="#dbe7f5"><b>Reservation</b></td></tr>
+    <tr><td align="left">PK id<br align="left"/>FK customer_id<br align="left"/>FK vehicle_id<br align="left"/>start_date, end_date<br align="left"/>status<br align="left"/>returned_on<br align="left"/>created_at<br align="left"/></td></tr></table>>];
+  Vehicle [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+    <tr><td bgcolor="#dbe7f5"><b>Vehicle</b></td></tr>
+    <tr><td align="left">PK id<br align="left"/>model_name<br align="left"/>plate_reference (unique)<br align="left"/>daily_rate<br align="left"/>status<br align="left"/></td></tr></table>>];
+  User -> Profile [label="1 to 1"];
+  Profile -> Reservation [label="1 to many"];
+  Reservation -> Vehicle [label="many to 1"];
+}
